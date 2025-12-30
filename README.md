@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-**PyWiz** consolidates `uv`, `conda`, and standard `venv` workflows into a single, robust CLI tool. It features security protections against accidental deletions, modern dependency templates, and IDE integration.
+**PyWiz** consolidates `uv`, `conda`, `pyenv`, and standard `venv` workflows into a single, robust CLI tool. It features security protections against accidental deletions, modern dependency templates, and IDE integration.
 
 ## 🚀 Quick Start
 
@@ -78,6 +78,16 @@ python pywiz.py venv -n simple-env --gitignore
 
 **`pywiz.py venv`**
 - Uses standard library `venv`.
+
+**`pywiz.py conda`**
+- Supports both **Anaconda** and **Miniconda**.
+- If Conda is missing, PyWiz will provide the [official Miniconda installation link](https://www.anaconda.com/docs/getting-started/miniconda/main).
+- Uses `conda create` and `environment.yml`.
+
+**`pywiz.py pyenv`**
+- Integrates with [pyenv](https://github.com/pyenv/pyenv).
+- Automatically runs `pyenv local <name>` to create a `.python-version` file.
+- Checks if the requested Python version is installed in pyenv; offers to install it if missing.
 
 ## 🤝 Contributing
 
